@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-18T05:20:26.449239Z",
+  "_captured_run_id": "r_b7a7af02686a43a195f01c45c4eacfb4",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Option OBS changed to 100.",
+    "NOTE: DATA statement used (Total process time):",
+    "NOTE: PROCEDURE PRINT used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,374 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /*Emily Bressan Assigment 3*/
+5          /*I certify that the SAS code given is my original and exclusive work*/
+6          /* 1.Create data sets from the raw data in each of the files,AirFleet.txtand ALCodes.txt
+7          (variable names in first row), using appropriate SAS data steps.
+8          a.Print both data sets completely.*/
+9
+10         Data AirFleet  ;
+11         length Code $ 2 Aircraft $ 10 Mgf $ 17; /*This helps the entire name appear*/
+12         Input Code $
+13               Aircraft $
+14               Mgf & $
+15               Inservice
+16               AvgAge
+17               ;
+18         Datalines;
+65         ;
+66         run;
+
+NOTE: The data set WORK.AIRFLEET has 46 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+67         proc print data= AirFleet;
+68         run;
+
+NOTE: There were 46 observations read from the data set WORK.AIRFLEET.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+69
+70         Data ALCodes;
+71         length Code $ 2 Airline $ 18; /*This helps the entire names appear*/
+72         Input Code $
+73              Airline & $
+74         ;
+75         datalines;
+89         ;
+90         run;
+
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set WORK.ALCODES has 12 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+91         proc print data= ALCodes;
+92         run;
+
+NOTE: There were 12 observations read from the data set WORK.ALCODES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+93
+94         /* b.Using PROC SQL perform an inner join between the two data sets using the Codevariable
+95         as the common identifier.  The result should be placed in a data set called Airline_Fleets_1
+96         and should be printed in its entirety. */
+97
+98         Data AirFleet;
+99         set work.airfleet; /*added work to indicate that im using thses in the next step*/
+100        run;
+
+NOTE: There were 46 observations read from the data set WORK.AIRFLEET.
+NOTE: The data set WORK.AIRFLEET has 46 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+101
+102        Data AlCodes;
+103        set work.alcodes;
+104        run;
+
+NOTE: There were 12 observations read from the data set WORK.ALCODES.
+NOTE: The data set WORK.ALCODES has 12 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+105
+106        PROC SQL;
+107        CREATE TABLE Airline_Fleets_1 AS
+108        SELECT * from Airfleet
+109        inner join AlCodes
+110        on AirFleet.code = AlCodes.code
+111        ;
+WARNING: Variable code already exists on file WORK.AIRLINE_FLEETS_1.
+NOTE: Table WORK.AIRLINE_FLEETS_1 created, with 46 rows and 6 columns.
+112        run;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+113        proc print data= Airline_Fleets_1;
+114        run;
+
+NOTE: There were 46 observations read from the data set WORK.AIRLINE_FLEETS_1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+115        /* c.Using PROC SQL perform a left join between the two data sets.
+116        Assume the AirFleet data is the first data table and the ALCodes data is the second table.
+117        The result should be placed in a data set called Airline_Fleets_2 and should be printed in its entirety. */
+118
+119
+120        PROC SQL;
+121        CREATE TABLE Airline_Fleets_2 AS
+122        SELECT * from Airfleet
+123        left join AlCodes
+124        on AirFleet.code = AlCodes.code
+125        ;
+WARNING: Variable code already exists on file WORK.AIRLINE_FLEETS_2.
+NOTE: Table WORK.AIRLINE_FLEETS_2 created, with 46 rows and 6 columns.
+126        run;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+127        proc print data= Airline_Fleets_2;
+128        run;
+
+NOTE: There were 46 observations read from the data set WORK.AIRLINE_FLEETS_2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+129
+130        /*d.Include a brief description using an ods text=’’; statement comparing the two results
+131        of Airline_Fleets_1 and Airline_Fleets_2 and an explanation as to why they appear the way that they do. */
+132
+133        ods text= 'The fisrt table does not have an specific order but the second one is organized
+134        by Alphabetical order';
+135
+136        /*2.Referring to the data sets in Problem 1, complete the following:a.Using only the data
+137        set created from AirFleet.txt above in Problem 1, use PROC SQL to produce a table that counts
+138         the number of planes in service for each manufacturer (Boeing, Airbus, etc.). */
+139        PROC SQL;
+140        CREATE TABLE number_of_planes as
+141        SELECT Mgf,
+142        sum (Inservice) as Number
+143        from AirFleet
+144        GROUP BY Mgf ;
+NOTE: Table WORK.NUMBER_OF_PLANES created, with 4 rows and 2 columns.
+145        RUN;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+146        proc print data = number_of_planes;
+147        run;
+
+NOTE: There were 4 observations read from the data set WORK.NUMBER_OF_PLANES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+148
+149        /*b.Using the joined table, Airline_Fleets_1, from 1(b) above, use PROC SQL to produce
+150        a table that displays the average of the AvgAge variable for each airline.
+151        The table should have the airlines in alphabetical order. */
+152
+153        PROC SQL;
+154        CREATE TABLE AvgAgePlane as
+155        SELECT Airline,
+156        avg(AvgAge) as FleetAvgAge
+157        from Airline_Fleets_1
+158        group by Airline;
+NOTE: Table WORK.AVGAGEPLANE created, with 5 rows and 2 columns.
+159        RUN;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+160        proc print data = AvgAgePlane;
+161        run;
+
+NOTE: There were 5 observations read from the data set WORK.AVGAGEPLANE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+162
+163        /*3.A manufacturer of medical devices needs to replace a power supply on one of its
+164        machines periodically due to wear out.  It can be assumed that the life of a power
+165        supply follows a normal distribution with a mean of 200 days and a standard deviation
+166        of 36 days.  Three different brands of power supplies were monitored with the installation
+167        and replacement dates recorded.  Due to the different logs being used to record information,
+168        the installation and replacement dates had different formats.  Variable names and data are in
+169        the file Power.txt and are similar to the following:*/
+170
+171        /*You may copy and paste the data into data lines of a SAS data step.
+172        a.Using the list style of input read in the above data such that the dates are stored as numbers (SAS dates).
+173          Print the resulting data set without formatting it.*/
+174
+175        Data PowerSup;
+176        Input Brand $ Install :date9. Replace :mmddyy8.
+177               ;
+178        Datalines;
+182        ;
+183        RUN;
+
+NOTE: The data set WORK.POWERSUP has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+184        proc print data = PowerSup;
+185        /* format Install :date9. */
+186        /*        Replace :mmddyy8. ; */ /*if i wanted to make it pretty i could add these two lines*/
+187        run;
+
+NOTE: There were 3 observations read from the data set WORK.POWERSUP.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+188
+189        /*b.Create a new data step based on the one in 3(a) that calculates how long each power supply lasted in days.
+190        The resulting days lasted should be placed in a new variable.  Print the entire data set.*/
+191
+192        Data PowerSup;
+193        Input Brand $ Install :date9. Replace :mmddyy8. ;
+194              DaysLasted= Replace-Install;
+195        Datalines;
+199        ;
+200        RUN;
+
+NOTE: The data set WORK.POWERSUP has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+201        proc print data = PowerSup;
+202        run;
+
+NOTE: There were 3 observations read from the data set WORK.POWERSUP.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+203
+204
+205        /*c.Again, create a new data step based on the one in 3(b).
+206         Use the cdf function to calculate anew variable which gives the probability that a random
+207         power supply will last longer than each brand did. Base this calculation on the distribution assumptions given above.
+208         Print the result just showing the Brand and Probability variables.*/
+209
+210        data PowerLast;
+211        Mu= 200; Sigma= 36;
+212        input Brand $ Install :date9. Replace :mmddyy8.
+213        ;
+214         DaysLasted = Replace - Install ;
+215        p=cdf('normal',DaysLasted,Mu,Sigma);
+216        Datalines;
+220        ;
+221        run;
+
+NOTE: The data set WORK.POWERLAST has 3 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+222        proc print data = PowerLast;
+223        run;
+
+NOTE: There were 3 observations read from the data set WORK.POWERLAST.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+224
+225         /*d.Based on your probability calculations which brand seems to be best and why?
+226         Place your responses in an ods text=’’; statement.*/
+227
+228        ods text='Zap seems to be the best because it lasts
+229        the longest between the install date and the replacement date';
+230
+231        /*4.The raw data in the file Frisbee.txthas two variables:
+232         (1) Grip used to throw the Frisbee disk(finger out,  normal,  inverted) and
+233         (2) Distance of the disk’s flight.
+234         There is more than one observation per data line in the text file.*/
+235        /*a.Paste the data as it appears in the text file into SAS data lines and create
+236         a data step that successfully reads all observations.
+237        Print the first 10 observations.*/
+238        Data Frisbee;
+239        Length Grip $11;
+240        Input Grip $ & Distance @@;
+241        Datalines;
+250        ;
+251        run;
+
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set WORK.FRISBEE has 24 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+252        Proc print data = frisbee (obs=10);
+253        run;
+
+NOTE: There were 10 observations read from the data set WORK.FRISBEE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+254
+255        /*b.Create side-by-side box plots to compare the grips.  Create a custom title for your output
+256         that gives a general description of the display.*/
+257
+258        Proc Sort Data =frisbee;
+259        By Grip;
+260        run;
+NOTE: There were 24 observations read from the data set WORK.FRISBEE.
+NOTE: The data set WORK.FRISBEE has 24 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+261        Title 'Side by Side Comparison of Throw by Grip';
+262        proc boxplot data= frisbee;
+263        plot Distance*Grip / Boxstyle=schematic;
+264        run;
+NOTE: PROCEDURE BOXPLOT used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.09 seconds
+      
+
+265        /*this is someting that you can use after you have already added your variables*/
+266
+267        /*c.Based on the above comparison, which grip would you use to get the longest flight?
+268        Explain in the context of your interpretation of the distribution of distances for each grip.
+269         (Place your response and explanation in an ods text=’’; statement.)*/
+270
+271        ods text='3c.Between the 3 Grips Finger Out has the longest range of Distance, Inverterd Grip has the smallest
+272        and Normal Grip falls right in the middle';
+273
+274        /*d.Is there a grip that produces more consistency (less variation)?
+275        Explain.  (Place your response and explanation in an ods text=’’; statement.)*/
+276
+277        ods text='3d.Finger out has the most consistency because the mean and median are the same, In the other two
+278         plots they are not';
+279
+280
+281

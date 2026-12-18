@@ -1,0 +1,22 @@
+{
+  "_captured_at": "2026-12-18T05:20:24.195226Z",
+  "_captured_run_id": "r_fd1de7c711dc4780ad9a6c2a6ac2aedd",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: Option OBS changed to 100.",
+    "NOTE: There were 4 observations read from the data set WORK.NUMBER_OF_PLANES.",
+    "NOTE: PROCEDURE BOXPLOT used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "Variable code already exists on file WORK.AIRLINE_FLEETS_1.",
+      "Variable code already exists on file WORK.AIRLINE_FLEETS_2."
+    ]
+  }
+}

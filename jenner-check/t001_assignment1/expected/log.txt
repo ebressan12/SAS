@@ -1,0 +1,309 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /*Emily Bressan Assigment 1*/
+5          /*I certify that the SAS code given is my original and exclusive work*/
+6
+7          Data Textbooks;
+8          /*1a*/
+9          Input Department $ 1-4
+10               Course     $ 5-8
+11               ISBN       $ 9-22
+12               Bookstore    23-28
+13               Amazon       29-34
+14               Required   $ 35;
+15         Datalines;
+29         ;
+30         run;
+
+NOTE: The data set WORK.TEXTBOOKS has 13 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+31         /*1*/
+32         proc print data= Textbooks (firstobs= 8 obs = 11) noobs;
+33         var ISBN Bookstore;
+34         run;
+
+NOTE: There were 4 observations read from the data set WORK.TEXTBOOKS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+35
+36
+37         /*1b*/
+38         Data Textbooks1;
+39         Input @1 Department $ 1-4
+40               @2 Course     $ 5-8
+41               @3 Required   $ 35
+42               @4 Amazon     $ 29-34
+43               @5 ISBN       $ 9-22;
+44         Datalines;
+58         ;
+59         run;
+
+NOTE: The data set WORK.TEXTBOOKS1 has 13 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+60         proc print data= Textbooks1 label;
+61         /*1c*/
+62         var ISBN Amazon Required ;
+63         label
+64               Required = 'Required for the course?'
+65               Amazon   = 'Price on Amazon';
+66         run;
+
+NOTE: There were 13 observations read from the data set WORK.TEXTBOOKS1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+67
+68
+69         /*2*/
+70         /*2a*/
+71         Data EduTrends;
+72         infile datalines delimiter = '*';
+73         Input Year Enroll Unemp HSgrad Income;
+74         Datalines;
+104        ;
+
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set WORK.EDUTRENDS has 27 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+105        proc print data = edutrends;
+106        run;
+
+NOTE: There were 27 observations read from the data set WORK.EDUTRENDS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+107        /*2b*/
+108        Data EduTrends;
+109        infile datalines delimiter = '*';
+110        infile datalines missover;
+111        Input Year Enroll Unemp HSgrad Income;
+112        datalines;
+142        ;
+
+NOTE: The data set WORK.EDUTRENDS has 29 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+143        proc print data = edutrends;
+144        run;
+
+NOTE: There were 29 observations read from the data set WORK.EDUTRENDS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+145
+146
+147        /*2c*/
+148        Data EduTrends;
+149        infile datalines delimiter = '*';
+150        infile datalines dsd;
+151        Input Year Enroll Unemp HSgrad Income;
+152        datalines;
+182        ;
+
+NOTE: The data set WORK.EDUTRENDS has 29 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+183        proc print data = edutrends;
+184        run;
+
+NOTE: There were 29 observations read from the data set WORK.EDUTRENDS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+185        ods text= '2d.In the file given there are spaces between ** left blank on purpose, in part "a" when I
+186        viewed the results there are no blank spaces instead there are spaces filled with incorrect information.
+187        In part "b" in the lines where there are blank spaces the data moves over to the left in a new space,
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+188        even though they do not belong there. Part "c" is the correct was to display the information because
+189        adding the dsd option the blank spaces are respected.';
+190
+191
+192
+193        /*2e*/
+194        Data EduTrends ;
+195        infile datalines delimiter = '*';
+196        infile datalines dsd;
+197        Input Year Enroll Unemp HSgrad Income;
+198        datalines;
+228        ;
+
+NOTE: The data set WORK.EDUTRENDS has 29 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+229        proc print data = edutrends (obs=4) label;
+230        var Enroll Unemp HSgrad ;
+231        label
+232              Enroll = 'Enrollment'
+233              Unemp = 'Unemployment Rate'
+234              Hsgrad= 'Number of High School Graduates';
+235        run;
+
+NOTE: There were 4 observations read from the data set WORK.EDUTRENDS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+236
+237
+238        /*3a*/
+239        Data CityCosts ;
+240        length City $ 18
+241               Country $ 11;
+242        Input City  $ Country  $ CostLiving Rent Groceries Restaurant PurchasePower;
+243        datalines;
+316        ;
+317        run;
+
+NOTE: The data set WORK.CITYCOSTS has 72 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+318        proc print data = citycosts (obs=15);
+319        run;
+
+NOTE: There were 15 observations read from the data set WORK.CITYCOSTS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+320
+321        /*3b*/
+322        Data CityCosts ;
+323        length City  $ 18
+324               Country $ 11;
+325        Input City  $ Country  $ CostLiving Rent Groceries Restaurant PurchasePower;
+326        datalines;
+399        ;
+400        run;
+
+NOTE: The data set WORK.CITYCOSTS has 72 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+401        proc sort data=citycosts out= bycostliving;
+402        by country costliving ;
+403        proc print data = bycostliving (obs=20);
+NOTE: There were 72 observations read from the data set WORK.CITYCOSTS.
+NOTE: The data set WORK.BYCOSTLIVING has 72 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+404        by country;
+405        var City Rent CostLiving ;
+406        run;
+
+NOTE: There were 20 observations read from the data set WORK.BYCOSTLIVING.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+407        ods rtf close;
+NOTE: ODS RTF CLOSE: no active ODS RTF destination; statement ignored.
+408        title;
+409        run;
+410
+411
+412
+413        /*3d*/
+414
+415        Data CityCosts ;
+416        length City $ 18
+417               Country $ 11;
+418        Input City  $ Country  $ CostLiving Rent Groceries Restaurant PurchasePower;
+419        AverageCost = (Rent+Groceries+Restaurant+PurchasePower)/(4);
+420        Diff = (AverageCost - CostLiving);
+421        datalines;
+494        ;
+495        run;
+
+NOTE: The data set WORK.CITYCOSTS has 72 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+496        proc print data = citycosts (obs=12);
+497        var AverageCost CostLiving Diff;
+498        run;
+
+NOTE: There were 12 observations read from the data set WORK.CITYCOSTS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+499
+500
+501        /*3e*/
+502        Data CityCosts ;
+503        length City $ 18
+504               Country $ 11;
+505        Input City  $ Country  $ CostLiving Rent Groceries Restaurant PurchasePower;
+506        WCost = (.65*Groceries + .35*Restaurant);
+507        Diff2 = (WCost-Costliving);
+508        datalines;
+581        ;
+582        run;
+
+NOTE: The data set WORK.CITYCOSTS has 72 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+583        proc print data = citycosts (obs=12);
+584        var Wcost CostLiving Diff2;
+585        run;
+
+NOTE: There were 12 observations read from the data set WORK.CITYCOSTS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+586
+587        ods text= '3f. When comparing Diff and Diff2, Diff takes into concideration more values so
+588        it gives a better estimate of costLiving';

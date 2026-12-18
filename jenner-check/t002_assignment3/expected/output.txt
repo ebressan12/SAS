@@ -1,0 +1,257 @@
+                                                   The Jenner System               05:20 Friday, December 18, 2026     1
+
+                                                                                          Avg
+                          Obs    Code    Aircraft      Mgf                  Inservice     Age
+
+                            1     DL     B717-200      Boeing                   91       15.1
+                            2     DL     B737-700      Boeing                   10        7.7
+                            3     DL     B737-800      Boeing                   73       15.7
+                            4     DL     B737-900ER    Boeing                   65        1.7
+                            5     DL     B747-400      Boeing                    9       24.5
+                            6     DL     B757-200      Boeing                  103       19.3
+                            7     DL     B757-300      Boeing                   16       13.6
+                            8     DL     B767-300      Boeing                   10       24.7
+                            9     DL     B767-300ER    Boeing                   58       20.5
+                           10     DL     B767-400ER    Boeing                   21       15.6
+                           11     DL     B777-200ER    Boeing                    8       16.7
+                           12     DL     B777-200LR    Boeing                   10        7.5
+                           13     DL     A319-100      Airbus                   57       14.7
+                           14     DL     A320-200      Airbus                   69       21.6
+                           15     DL     A321-200      Airbus                   11        0.2
+                           16     DL     A330-200      Airbus                   11       11.5
+                           17     DL     A330-300      Airbus                   29        8.3
+                           18     DL     MD-88         McDonnell Douglas       116       26.2
+                           19     DL     MD-90         McDonnell Douglas        65       19.6
+                           20     B6     A320-200      Airbus                  130       11.3
+                           21     B6     A321-200      Airbus                   11        1.6
+                           22     B6     E190          Embraer                 100        8.1
+                           23     AA     A319-100      Airbus                  125       12.7
+                           24     AA     A320-200      Airbus                   50       15.4
+                           25     AA     A321-200      Airbus                  202        4.9
+                           26     AA     A330-200      Airbus                   15        9.2
+                           27     AA     A330-300      Airbus                    9        9.2
+                           28     AA     737-800       Boeing                  286        7.7
+                           29     AA     757-200       Boeing                   51       18.0
+                           30     AA     767-300ER     Boeing                   31       20.6
+                           31     AA     777-200ER     Boeing                   47       12.0
+                           32     AA     777-300ER     Boeing                   20       12.0
+                           33     AA     787-8         Boeing                   17        1.6
+                           34     AA     787-9         Boeing                    6        0.8
+                           35     AA     E190          Embraer                  20        9.0
+                           36     AA     MD-82         McDonnell Douglas        17       21.1
+                           37     AA     MD-83         McDonnell Douglas        40       22.8
+                           38     WN     B737-300      Boeing                  111       22.4
+                           39     WN     B737-500      Boeing                    8       18.1
+                           40     WN     B737-700      Boeing                  484       10.1
+                           41     WN     B737-800      Boeing                  111        9.8
+                           42     SQ     A330          Airbus                   26        4.6
+                           43     SQ     A350          Airbus                    6        0.5
+                           44     SQ     A380          Airbus                   19        7.4
+                           45     SQ     747           Boeing                    9       14.4
+                           46     SQ     777           Boeing                   53       10.5
+
+
+                                                   The Jenner System               05:20 Friday, December 18, 2026     2
+
+                                           Obs    Code    Airline
+
+                                             1     AS     Alaska Airlines
+                                             2     AA     American Airlines
+                                             3     BA     British Airways
+                                             4     DL     Delta Airlines
+                                             5     HA     Hawaiian Airlines
+                                             6     QX     Horizon Air
+                                             7     FI     Icelandair
+                                             8     B6     JetBlue
+                                             9     FR     Ryanair
+                                            10     SQ     Singapore Airlines
+                                            11     WN     Southwest Airlines
+                                            12     NK     Spirit Airlines
+
+
+                                                   The Jenner System               05:20 Friday, December 18, 2026     3
+
+                                                                               Avg
+               Obs    Code    Aircraft      Mgf                  Inservice     Age    Airline
+
+                 1     AA     A319-100      Airbus                  125       12.7    American Airlines
+                 2     AA     A320-200      Airbus                   50       15.4    American Airlines
+                 3     AA     A321-200      Airbus                  202        4.9    American Airlines
+                 4     AA     A330-200      Airbus                   15        9.2    American Airlines
+                 5     AA     A330-300      Airbus                    9        9.2    American Airlines
+                 6     AA     737-800       Boeing                  286        7.7    American Airlines
+                 7     AA     757-200       Boeing                   51       18.0    American Airlines
+                 8     AA     767-300ER     Boeing                   31       20.6    American Airlines
+                 9     AA     777-200ER     Boeing                   47       12.0    American Airlines
+                10     AA     777-300ER     Boeing                   20       12.0    American Airlines
+                11     AA     787-8         Boeing                   17        1.6    American Airlines
+                12     AA     787-9         Boeing                    6        0.8    American Airlines
+                13     AA     E190          Embraer                  20        9.0    American Airlines
+                14     AA     MD-82         McDonnell Douglas        17       21.1    American Airlines
+                15     AA     MD-83         McDonnell Douglas        40       22.8    American Airlines
+                16     DL     B717-200      Boeing                   91       15.1    Delta Airlines
+                17     DL     B737-700      Boeing                   10        7.7    Delta Airlines
+                18     DL     B737-800      Boeing                   73       15.7    Delta Airlines
+                19     DL     B737-900ER    Boeing                   65        1.7    Delta Airlines
+                20     DL     B747-400      Boeing                    9       24.5    Delta Airlines
+                21     DL     B757-200      Boeing                  103       19.3    Delta Airlines
+                22     DL     B757-300      Boeing                   16       13.6    Delta Airlines
+                23     DL     B767-300      Boeing                   10       24.7    Delta Airlines
+                24     DL     B767-300ER    Boeing                   58       20.5    Delta Airlines
+                25     DL     B767-400ER    Boeing                   21       15.6    Delta Airlines
+                26     DL     B777-200ER    Boeing                    8       16.7    Delta Airlines
+                27     DL     B777-200LR    Boeing                   10        7.5    Delta Airlines
+                28     DL     A319-100      Airbus                   57       14.7    Delta Airlines
+                29     DL     A320-200      Airbus                   69       21.6    Delta Airlines
+                30     DL     A321-200      Airbus                   11        0.2    Delta Airlines
+                31     DL     A330-200      Airbus                   11       11.5    Delta Airlines
+                32     DL     A330-300      Airbus                   29        8.3    Delta Airlines
+                33     DL     MD-88         McDonnell Douglas       116       26.2    Delta Airlines
+                34     DL     MD-90         McDonnell Douglas        65       19.6    Delta Airlines
+                35     B6     A320-200      Airbus                  130       11.3    JetBlue
+                36     B6     A321-200      Airbus                   11        1.6    JetBlue
+                37     B6     E190          Embraer                 100        8.1    JetBlue
+                38     SQ     A330          Airbus                   26        4.6    Singapore Airlines
+                39     SQ     A350          Airbus                    6        0.5    Singapore Airlines
+                40     SQ     A380          Airbus                   19        7.4    Singapore Airlines
+                41     SQ     747           Boeing                    9       14.4    Singapore Airlines
+                42     SQ     777           Boeing                   53       10.5    Singapore Airlines
+                43     WN     B737-300      Boeing                  111       22.4    Southwest Airlines
+                44     WN     B737-500      Boeing                    8       18.1    Southwest Airlines
+                45     WN     B737-700      Boeing                  484       10.1    Southwest Airlines
+                46     WN     B737-800      Boeing                  111        9.8    Southwest Airlines
+
+
+                                                   The Jenner System               05:20 Friday, December 18, 2026     4
+
+                                                                               Avg
+               Obs    Code    Aircraft      Mgf                  Inservice     Age    Airline
+
+                 1     AA     A319-100      Airbus                  125       12.7    American Airlines
+                 2     AA     A320-200      Airbus                   50       15.4    American Airlines
+                 3     AA     A321-200      Airbus                  202        4.9    American Airlines
+                 4     AA     A330-200      Airbus                   15        9.2    American Airlines
+                 5     AA     A330-300      Airbus                    9        9.2    American Airlines
+                 6     AA     737-800       Boeing                  286        7.7    American Airlines
+                 7     AA     757-200       Boeing                   51       18.0    American Airlines
+                 8     AA     767-300ER     Boeing                   31       20.6    American Airlines
+                 9     AA     777-200ER     Boeing                   47       12.0    American Airlines
+                10     AA     777-300ER     Boeing                   20       12.0    American Airlines
+                11     AA     787-8         Boeing                   17        1.6    American Airlines
+                12     AA     787-9         Boeing                    6        0.8    American Airlines
+                13     AA     E190          Embraer                  20        9.0    American Airlines
+                14     AA     MD-82         McDonnell Douglas        17       21.1    American Airlines
+                15     AA     MD-83         McDonnell Douglas        40       22.8    American Airlines
+                16     DL     B717-200      Boeing                   91       15.1    Delta Airlines
+                17     DL     B737-700      Boeing                   10        7.7    Delta Airlines
+                18     DL     B737-800      Boeing                   73       15.7    Delta Airlines
+                19     DL     B737-900ER    Boeing                   65        1.7    Delta Airlines
+                20     DL     B747-400      Boeing                    9       24.5    Delta Airlines
+                21     DL     B757-200      Boeing                  103       19.3    Delta Airlines
+                22     DL     B757-300      Boeing                   16       13.6    Delta Airlines
+                23     DL     B767-300      Boeing                   10       24.7    Delta Airlines
+                24     DL     B767-300ER    Boeing                   58       20.5    Delta Airlines
+                25     DL     B767-400ER    Boeing                   21       15.6    Delta Airlines
+                26     DL     B777-200ER    Boeing                    8       16.7    Delta Airlines
+                27     DL     B777-200LR    Boeing                   10        7.5    Delta Airlines
+                28     DL     A319-100      Airbus                   57       14.7    Delta Airlines
+                29     DL     A320-200      Airbus                   69       21.6    Delta Airlines
+                30     DL     A321-200      Airbus                   11        0.2    Delta Airlines
+                31     DL     A330-200      Airbus                   11       11.5    Delta Airlines
+                32     DL     A330-300      Airbus                   29        8.3    Delta Airlines
+                33     DL     MD-88         McDonnell Douglas       116       26.2    Delta Airlines
+                34     DL     MD-90         McDonnell Douglas        65       19.6    Delta Airlines
+                35     B6     A320-200      Airbus                  130       11.3    JetBlue
+                36     B6     A321-200      Airbus                   11        1.6    JetBlue
+                37     B6     E190          Embraer                 100        8.1    JetBlue
+                38     SQ     A330          Airbus                   26        4.6    Singapore Airlines
+                39     SQ     A350          Airbus                    6        0.5    Singapore Airlines
+                40     SQ     A380          Airbus                   19        7.4    Singapore Airlines
+                41     SQ     747           Boeing                    9       14.4    Singapore Airlines
+                42     SQ     777           Boeing                   53       10.5    Singapore Airlines
+                43     WN     B737-300      Boeing                  111       22.4    Southwest Airlines
+                44     WN     B737-500      Boeing                    8       18.1    Southwest Airlines
+                45     WN     B737-700      Boeing                  484       10.1    Southwest Airlines
+                46     WN     B737-800      Boeing                  111        9.8    Southwest Airlines
+
+
+                                                   The Jenner System               05:20 Friday, December 18, 2026     5
+
+                                           Obs    Mgf                  Number
+
+                                            1     Airbus                 770
+                                            2     Boeing                1708
+                                            3     Embraer                120
+                                            4     McDonnell Douglas      238
+
+
+                                                   The Jenner System               05:20 Friday, December 18, 2026     6
+
+                                                                         Fleet
+                                          Obs    Airline                AvgAge
+
+                                           1     American Airlines     11.8000
+                                           2     Delta Airlines        14.9842
+                                           3     JetBlue                7.0000
+                                           4     Singapore Airlines     7.4800
+                                           5     Southwest Airlines    15.1000
+
+
+                                                   The Jenner System               05:20 Friday, December 18, 2026     7
+
+                                           Obs    Brand    Install    Replace
+
+                                            1     Zap       21621      21903
+                                            2     Jolt      21964      22187
+                                            3     Shock     21999      22129
+
+
+                                                   The Jenner System               05:20 Friday, December 18, 2026     8
+
+                                                                             Days
+                                      Obs    Brand    Install    Replace    Lasted
+
+                                       1     Zap       21621      21903       282
+                                       2     Jolt      21964      22187       223
+                                       3     Shock     21999      22129       130
+
+
+                                                   The Jenner System               05:20 Friday, December 18, 2026     9
+
+                                                                               Days
+                        Obs     Mu    Sigma    Brand    Install    Replace    Lasted          p
+
+                         1     200      36     Zap       21621      21903       282     0.98863
+                         2     200      36     Jolt      21964      22187       223     0.73855
+                         3     200      36     Shock     21999      22129       130     0.02592
+
+
+                                                   The Jenner System               05:20 Friday, December 18, 2026    10
+
+                                             Obs    Grip          Distance
+
+                                               1    Finger Out       33
+                                               2    Finger Out       32
+                                               3    Finger Out       23
+                                               4    Finger Out       36
+                                               5    Finger Out       26
+                                               6    Finger Out       27
+                                               7    Finger Out       30
+                                               8    Finger Out       29
+                                               9    Normal           39
+                                              10    Normal           34
+
+
+                                        Side by Side Comparison of Throw by Grip                                      11
+                                                                                   05:20 Friday, December 18, 2026
+
+                                                 The BOXPLOT Procedure
+
+Schematic Plots for Distance
+
+Grip                  N          Min           Q1       Median           Q3          Max         Mean      Std Dev
+------------------------------------------------------------------------------------------------------------
+Finger Out            8        23.00        26.50        29.50        32.50        36.00        29.50         4.17
+Inverted              8        28.00        30.00        32.00        35.00        37.00        32.38         3.16
+Normal                8        28.00        30.00        32.50        36.50        39.00        33.12         3.94
+------------------------------------------------------------------------------------------------------------

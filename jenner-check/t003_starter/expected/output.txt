@@ -1,0 +1,12 @@
+                                                   The Jenner System               05:20 Friday, December 18, 2026     1
+
+                                                         First
+                                                  Obs    Name      Age
+
+                                                   1     Ned        18
+                                                   2     Nicole     22
+                                                   3     Xin        23
+                                                   4     Maria      30
+                                                   5     Justin     17
+                                                   6     Josue      26
+
