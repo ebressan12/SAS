@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_assignment1",
+  "source_file": "EBressanAssignment1.sas",
+  "source_blob_sha": "6b33e54944a2fe6103c426c9225b9c9b28bd2f1d",
+  "source_commit": "57af915de1a1b11a973424f448a8985d7830ffbe",
+  "notes": "Class assignment script, byte-identical; autoexec caps rows only"
+}
